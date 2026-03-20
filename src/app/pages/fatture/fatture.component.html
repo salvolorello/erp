@@ -21,7 +21,7 @@
       [chip]="filteredFatture().length + ' TOTALI'"
     >
       <app-search-box
-        placeholder="Cerca fattura, cliente..."
+        placeholder="Cerca in tutte le colonne..."
         [value]="searchQuery()"
         (valueChange)="searchQuery.set($event)"
       />
@@ -53,86 +53,11 @@
 
   <!-- Panel Dettaglio Fattura -->
   @if (selectedFattura(); as fattura) {
-    <div class="detail-panel detail-panel--anim" #detailPanel>
-      <header class="detail-panel__header">
-        <div class="detail-panel__header-overlay detail-panel__header-overlay--1"></div>
-        <div class="detail-panel__header-overlay detail-panel__header-overlay--2"></div>
-        <div class="detail-panel__header-content">
-          <div class="detail-panel__meta">
-            <span class="detail-panel__num">{{ fattura.numero }}</span>
-            <span class="detail-panel__cliente">{{ fattura.cliente }}</span>
-            <div class="detail-panel__meta-row">
-              <div class="detail-panel__meta-item">
-                <span class="detail-panel__meta-label">Emissione</span>
-                <span class="detail-panel__meta-value">{{ fattura.dataEmissione }}</span>
-              </div>
-              <div class="detail-panel__meta-item">
-                <span class="detail-panel__meta-label">Scadenza</span>
-                <span class="detail-panel__meta-value">{{ fattura.dataScadenza }}</span>
-              </div>
-              <div class="detail-panel__meta-item">
-                <span class="detail-panel__meta-label">Stato</span>
-                <span class="status-badge status-badge--{{ fattura.status }}">{{ statusLabels[fattura.status] }}</span>
-              </div>
-            </div>
-          </div>
-          <span class="detail-panel__totale">{{ formatEuro(fattura.totale) }}</span>
-        </div>
-      </header>
-
-      <div class="detail-panel__table-section">
-        <div class="detail-panel__table-header">Righe di Dettaglio</div>
-        <div class="table-wrapper">
-          <table class="detail-table">
-            <thead>
-              <tr>
-                <th>Codice</th>
-                <th>Descrizione</th>
-                <th>Quantità</th>
-                <th>Prezzo Unit.</th>
-                <th>IVA</th>
-                <th>Totale</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (r of fattura.righe; track r.codice + r.descrizione) {
-                <tr>
-                  <td><span class="detail-table__codice">{{ r.codice }}</span></td>
-                  <td>
-                    <span class="detail-table__desc">{{ r.descrizione }}</span>
-                    <span class="detail-table__um">{{ r.unitaMisura }}</span>
-                  </td>
-                  <td class="detail-table__num">{{ r.quantita }}</td>
-                  <td class="detail-table__num">{{ formatEuro(r.prezzoUnitario) }}</td>
-                  <td class="detail-table__num">{{ r.ivaPercentuale }}%</td>
-                  <td class="detail-table__totale">{{ formatEuro(r.totaleRiga) }}</td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <footer class="detail-panel__footer">
-        <div class="detail-panel__note">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-          <span>Pagamento entro 30 giorni dalla data di emissione. Ritenuta d'acconto applicabile secondo normativa vigente.</span>
-        </div>
-        <div class="detail-panel__summary">
-          <div class="detail-panel__summary-row">
-            <span class="detail-panel__summary-label">Imponibile</span>
-            <span class="detail-panel__summary-value">{{ formatEuro(fattura.imponibile) }}</span>
-          </div>
-          <div class="detail-panel__summary-row">
-            <span class="detail-panel__summary-label">IVA (22%)</span>
-            <span class="detail-panel__summary-value">{{ formatEuro(fattura.iva) }}</span>
-          </div>
-          <div class="detail-panel__summary-row detail-panel__summary-row--total">
-            <span class="detail-panel__summary-label">TOTALE FATTURA</span>
-            <span class="detail-panel__summary-totale">{{ formatEuro(fattura.totale) }}</span>
-          </div>
-        </div>
-      </footer>
-    </div>
+    <app-detail-panel
+      [fattura]="fattura"
+      [statusLabels]="statusLabels"
+      [formatEuro]="formatEuro"
+      #detailPanel
+    />
   }
 </div>

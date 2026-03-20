@@ -32,6 +32,7 @@
   letter-spacing: 1px !important;
   color: var(--muted) !important;
   padding: 11px 18px !important;
+  text-align: left;
 
   &:hover {
     color: var(--accent);
@@ -40,6 +41,14 @@
   &--actions {
     width: 1%;
     white-space: nowrap;
+  }
+
+  &--right {
+    text-align: right;
+  }
+
+  &--center {
+    text-align: center;
   }
 }
 
@@ -73,16 +82,34 @@
   opacity: 1;
 }
 
+/* Detail variant — no row click, no hover bg */
+.exo-table-row--detail {
+  cursor: default;
+
+  &:hover {
+    background: transparent !important;
+  }
+}
+
 /* Cells — border-bottom su td (tr non supporta border in tabelle) */
 .exo-table__cell {
   padding: 14px 18px !important;
   border: none !important;
   border-bottom: var(--border) !important;
   vertical-align: middle !important;
+  text-align: left;
 
   &--actions {
     width: 1%;
     white-space: nowrap;
+  }
+
+  &--right {
+    text-align: right;
+  }
+
+  &--center {
+    text-align: center;
   }
 }
 
@@ -175,4 +202,45 @@
     background: var(--slate-bg);
     &::before { background: var(--slate); }
   }
+}
+
+/* Detail table (5.2) — codice, descrizione, quantita, prezzo, totaleRiga */
+.exo-table__codice {
+  @extend .text-mono-sm;
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.exo-table__desc {
+  @extend .text-body;
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+  display: block;
+}
+
+.exo-table__um {
+  @extend .text-caption;
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.exo-table__cell--quantita,
+.exo-table__cell--prezzo {
+  @extend .text-mono;
+}
+
+.exo-table__cell--totaleRiga {
+  @extend .text-mono;
+  font-weight: var(--fw-bold);
+  color: var(--accent);
+}
+
+/* Detail variant — padding 12px 20px */
+.exo-table--detail .exo-table__header-cell,
+.exo-table--detail .exo-table__cell {
+  padding: 12px 20px !important;
 }

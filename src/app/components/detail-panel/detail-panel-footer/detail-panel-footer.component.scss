@@ -1,0 +1,96 @@
+/**
+ * ExoERP Detail Panel Footer — Spec 5.3
+ * Grid 2 col, note, imponibile, IVA, TOTALE
+ */
+@use '../../../../styles/typography' as *;
+
+.detail-panel-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 16px;
+  align-items: center;
+  padding: 16px 22px;
+  background: var(--surface);
+  border-top: var(--border);
+  animation: detailSectionEnter 0.3s ease 0.1s forwards;
+  opacity: 0;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes detailSectionEnter {
+  to {
+    opacity: 1;
+  }
+}
+
+.detail-panel-footer__note {
+  @extend .text-body;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+
+  .detail-panel-footer__note-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+.detail-panel-footer__summary {
+  text-align: right;
+}
+
+.detail-panel-footer__summary-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.detail-panel-footer__summary-label {
+  @extend .text-body-semibold;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.detail-panel-footer__summary-value {
+  @extend .text-mono;
+  font-weight: var(--fw-semibold);
+  font-size: 13px;
+  color: var(--ink);
+  min-width: 90px;
+}
+
+.detail-panel-footer__summary-row--total {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: var(--border);
+
+  .detail-panel-footer__summary-label {
+    font-size: 13.5px;
+    font-weight: var(--fw-bold);
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+}
+
+.detail-panel-footer__summary-totale {
+  @extend .text-mono-lg;
+  font-size: 17px;
+  font-weight: var(--fw-extrabold);
+  color: var(--accent);
+  min-width: 100px;
+}

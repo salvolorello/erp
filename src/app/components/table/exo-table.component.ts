@@ -41,6 +41,9 @@ export class ExoTableComponent<T = unknown> {
   /** Mappa label stato (es. paid -> 'Pagata') */
   statusLabels = input<Record<string, string>>({});
 
+  /** Variante: list (default) | detail (righe dettaglio fattura) */
+  variant = input<'list' | 'detail'>('list');
+
   /** Template per colonna azioni: <ng-template #actions let-row> */
   @ContentChild('actions') actionsTemplate?: TemplateRef<{ $implicit: T }>;
 

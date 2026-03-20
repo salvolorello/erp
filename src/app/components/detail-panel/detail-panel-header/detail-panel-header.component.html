@@ -1,0 +1,30 @@
+<header class="detail-panel-header">
+  <div class="detail-panel-header__overlay detail-panel-header__overlay--1"></div>
+  <div class="detail-panel-header__overlay detail-panel-header__overlay--2"></div>
+  <div class="detail-panel-header__content">
+    <div class="detail-panel-header__left">
+      <span class="detail-panel-header__num">{{ fattura().numero }}</span>
+      <span class="detail-panel-header__cliente">{{ fattura().cliente }} — P.IVA {{ fattura().partitaIva }}</span>
+    </div>
+    <div class="detail-panel-header__right">
+      <div class="detail-panel-header__meta-item">
+        <span class="detail-panel-header__meta-label">EMISSIONE</span>
+        <span class="detail-panel-header__meta-value">{{ fattura().dataEmissione }}</span>
+      </div>
+      <div class="detail-panel-header__meta-item">
+        <span class="detail-panel-header__meta-label">SCADENZA</span>
+        <span class="detail-panel-header__meta-value">{{ fattura().dataScadenza }}</span>
+      </div>
+      <div class="detail-panel-header__meta-item">
+        <span class="detail-panel-header__meta-label">STATO</span>
+        <span class="status-badge status-badge--{{ fattura().status }}">
+          {{ statusLabels()[fattura().status] || fattura().status }}
+        </span>
+      </div>
+      <div class="detail-panel-header__meta-item">
+        <span class="detail-panel-header__meta-label">TOTALE FATTURA</span>
+        <span class="detail-panel-header__totale">{{ formatEuro()(fattura().totale) }}</span>
+      </div>
+    </div>
+  </div>
+</header>

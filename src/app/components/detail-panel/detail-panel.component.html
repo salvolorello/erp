@@ -1,0 +1,18 @@
+<div class="detail-panel detail-panel--anim" #panelRef>
+  <app-detail-panel-header
+    [fattura]="fattura()"
+    [statusLabels]="statusLabels()"
+    [formatEuro]="formatEuro()"
+  />
+  <app-detail-table
+    [righe]="fattura().righe"
+    [formatEuro]="formatEuro()"
+  />
+  <app-detail-panel-footer
+    [note]="fattura().note ?? note()"
+    [imponibile]="fattura().imponibile"
+    [iva]="fattura().iva"
+    [totale]="fattura().totale"
+    [formatEuro]="formatEuro()"
+  />
+</div>

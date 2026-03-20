@@ -12,6 +12,7 @@
       "iva": 718.43,
       "totale": 3984,
       "status": "overdue",
+      "note": "Pagamento entro 30 gg dalla data di emissione. Bonifico bancario su coordinate indicate.",
       "righe": [
         { "codice": "SRV-001", "descrizione": "Consulenza logistica", "unitaMisura": "ore", "quantita": 16, "prezzoUnitario": 95.5, "ivaPercentuale": 22, "totaleRiga": 1864.96 },
         { "codice": "SRV-002", "descrizione": "Analisi processi", "unitaMisura": "ore", "quantita": 8, "prezzoUnitario": 120, "ivaPercentuale": 22, "totaleRiga": 1171.2 },
@@ -29,6 +30,7 @@
       "iva": 539,
       "totale": 2989,
       "status": "paid",
+      "note": "Pagamento anticipato. Ritenuta d'acconto 20% applicata ai sensi DPR 600/73.",
       "righe": [
         { "codice": "SW-101", "descrizione": "Licenza software ERP", "unitaMisura": "anno", "quantita": 1, "prezzoUnitario": 2000, "ivaPercentuale": 22, "totaleRiga": 2440 },
         { "codice": "SRV-010", "descrizione": "Installazione e configurazione", "unitaMisura": "ore", "quantita": 5, "prezzoUnitario": 90, "ivaPercentuale": 22, "totaleRiga": 549 }
@@ -45,6 +47,7 @@
       "iva": 407,
       "totale": 2257,
       "status": "pending",
+      "note": "Pagamento a 60 giorni fine mese. Penali di mora 2% mensile oltre la scadenza.",
       "righe": [
         { "codice": "SRV-020", "descrizione": "Audit aziendale", "unitaMisura": "gg", "quantita": 5, "prezzoUnitario": 370, "ivaPercentuale": 22, "totaleRiga": 2257 }
       ]
@@ -60,6 +63,7 @@
       "iva": 924,
       "totale": 5124,
       "status": "paid",
+      "note": "Fattura con split payment. IVA a carico della PA.",
       "righe": [
         { "codice": "HW-501", "descrizione": "Server rack 1U", "unitaMisura": "pz", "quantita": 2, "prezzoUnitario": 1200, "ivaPercentuale": 22, "totaleRiga": 2928 },
         { "codice": "HW-502", "descrizione": "Switch 24 porte", "unitaMisura": "pz", "quantita": 1, "prezzoUnitario": 450, "ivaPercentuale": 22, "totaleRiga": 549 },
@@ -77,6 +81,7 @@
       "iva": 264,
       "totale": 1464,
       "status": "draft",
+      "note": "Documento in bozza. Condizioni da definire.",
       "righe": [
         { "codice": "SRV-040", "descrizione": "Supporto tecnico", "unitaMisura": "ore", "quantita": 12, "prezzoUnitario": 100, "ivaPercentuale": 22, "totaleRiga": 1464 }
       ]
@@ -92,6 +97,7 @@
       "iva": 1247.4,
       "totale": 6917.4,
       "status": "overdue",
+      "note": "Pagamento in 3 rate: 40% all'ordine, 30% a metà progetto, 30% a conclusione.",
       "righe": [
         { "codice": "PRJ-001", "descrizione": "Progetto digitalizzazione", "unitaMisura": "gg", "quantita": 15, "prezzoUnitario": 450, "ivaPercentuale": 22, "totaleRiga": 8235 },
         { "codice": "SRV-050", "descrizione": "Sconto applicato", "unitaMisura": "pz", "quantita": 1, "prezzoUnitario": -1317.6, "ivaPercentuale": 22, "totaleRiga": -1607.6 }
@@ -108,6 +114,7 @@
       "iva": 682,
       "totale": 3782,
       "status": "paid",
+      "note": "Pagamento tramite SDD. Mandato di addebito SEPA allegato.",
       "righe": [
         { "codice": "SW-200", "descrizione": "Modulo CRM", "unitaMisura": "licenza", "quantita": 10, "prezzoUnitario": 250, "ivaPercentuale": 22, "totaleRiga": 3050 },
         { "codice": "SRV-060", "descrizione": "Formazione utenti", "unitaMisura": "ore", "quantita": 2, "prezzoUnitario": 75, "ivaPercentuale": 22, "totaleRiga": 183 },

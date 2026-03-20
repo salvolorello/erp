@@ -1,0 +1,25 @@
+import { Component, input } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import type { Fattura } from '../../../models/fattura/fattura.model';
+
+/**
+ * ExoERP Detail Panel Header — Spec 5.1
+ * Gradiente scuro + ellissi decorative, N° fattura, cliente, meta, totale
+ */
+@Component({
+  selector: 'app-detail-panel-header',
+  standalone: true,
+  imports: [MatIconModule],
+  templateUrl: './detail-panel-header.component.html',
+  styleUrl: './detail-panel-header.component.scss',
+})
+export class DetailPanelHeaderComponent {
+  /** Fattura da visualizzare */
+  fattura = input.required<Fattura>();
+
+  /** Mappa label stato (paid -> 'Pagata') */
+  statusLabels = input<Record<string, string>>({});
+
+  /** Formattatore euro */
+  formatEuro = input<(v: number) => string>((v) => v.toFixed(2));
+}

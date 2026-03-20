@@ -22,4 +22,6 @@ export interface Fattura {
   totale: number;
   status: FatturaStatus;
   righe: RigaFattura[];
+  /** Nota piè (condizioni pagamento) — da API */
+  note?: string;
 }

@@ -1,0 +1,136 @@
+/**
+ * ExoERP Detail Panel Header — Spec 5.1
+ * Gradiente scuro, ellissi decorative, typography
+ */
+@use '../../../../styles/typography' as *;
+
+.detail-panel-header {
+  position: relative;
+  padding: 20px 24px;
+  background: linear-gradient(105deg, #1E2640 0%, #3A0CA3 100%);
+  overflow: hidden;
+}
+
+.detail-panel-header__overlay {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+
+  &--1 {
+    width: 180px;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.04);
+    top: -40px;
+    right: -40px;
+  }
+  &--2 {
+    width: 130px;
+    height: 130px;
+    background: rgba(67, 97, 238, 0.2);
+    bottom: -60px;
+    right: 100px;
+  }
+}
+
+.detail-panel-header__content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.detail-panel-header__left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-panel-header__right {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.detail-panel-header__num {
+  @extend .text-mono-lg;
+  font-size: 20px;
+  color: var(--white);
+  letter-spacing: 0.3px;
+}
+
+.detail-panel-header__cliente {
+  @extend .text-body;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.detail-panel-header__meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.detail-panel-header__meta-label {
+  @extend .text-xs-bold;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.detail-panel-header__meta-value {
+  @extend .text-mono;
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+  color: var(--white);
+}
+
+/* Status badge (spec header) */
+.detail-panel-header .status-badge {
+  margin-left: 0;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  @extend .text-xs-bold;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  &--paid {
+    color: #087343;
+    background: var(--green-bg);
+    &::before { background: #087343; }
+  }
+  &--pending {
+    color: #A05200;
+    background: var(--orange-bg);
+    &::before { background: #A05200; }
+  }
+  &--overdue {
+    color: #A31929;
+    background: var(--red-bg);
+    &::before { background: #A31929; }
+  }
+  &--draft {
+    color: var(--slate);
+    background: var(--slate-bg);
+    &::before { background: var(--slate); }
+  }
+}
+
+.detail-panel-header__totale {
+  @extend .text-mono-lg;
+  font-size: 19px;
+  font-weight: var(--fw-extrabold);
+  color: rgba(255, 255, 255, 0.9);
+}

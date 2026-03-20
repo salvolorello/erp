@@ -1,0 +1,15 @@
+/**
+ * ExoERP Detail Table — Spec 5.2
+ */
+@use '../../../../styles/typography' as *;
+
+.detail-table-section {
+  animation: detailSectionEnter 0.3s ease 0.05s forwards;
+  opacity: 0;
+}
+
+@keyframes detailSectionEnter {
+  to {
+    opacity: 1;
+  }
+}

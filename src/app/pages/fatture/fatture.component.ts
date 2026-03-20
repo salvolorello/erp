@@ -14,6 +14,7 @@ import { SearchBoxComponent } from '../../components/search-box';
 import { KpiCardComponent } from '../../components/kpi-card';
 import { ExoTableComponent, type ExoTableColumn } from '../../components/table';
 import { ExoPanelHeaderComponent } from '../../components/panel-header';
+import { DetailPanelComponent } from '../../components/detail-panel';
 import { FattureApiService } from '../../services/api/fatture-api.service';
 import { KpiApiService } from '../../services/api/kpi-api.service';
 import type { Fattura } from '../../models/fattura/fattura.model';
@@ -24,7 +25,7 @@ type FattureState = { data: Fattura[]; loading: boolean };
 @Component({
   selector: 'app-fatture',
   standalone: true,
-  imports: [ExoButtonComponent, KpiCardComponent, SearchBoxComponent, ExoTableComponent, ExoPanelHeaderComponent],
+  imports: [ExoButtonComponent, KpiCardComponent, SearchBoxComponent, ExoTableComponent, ExoPanelHeaderComponent, DetailPanelComponent],
   templateUrl: './fatture.component.html',
   styleUrl: './fatture.component.scss',
 })
@@ -42,7 +43,7 @@ export class FattureComponent implements AfterViewChecked {
     { initialValue: null as Kpi[] | null }
   );
 
-  @ViewChild('detailPanel') detailPanelRef?: ElementRef<HTMLElement>;
+  @ViewChild('detailPanel', { read: ElementRef }) detailPanelRef?: ElementRef<HTMLElement>;
   private shouldScrollToDetail = false;
 
   protected readonly fattureState = toSignal(
@@ -62,13 +63,29 @@ export class FattureComponent implements AfterViewChecked {
   protected readonly filteredFatture = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
     const list = this.fatture();
+    const labels = this.statusLabels;
     if (!query) return list;
-    return list.filter(
-      (f) =>
-        f.numero.toLowerCase().includes(query) ||
-        f.cliente.toLowerCase().includes(query) ||
-        f.partitaIva.includes(query)
-    );
+    return list.filter((f) => {
+      const statusLabel = (labels[f.status] ?? f.status).toLowerCase();
+      const searchable =
+        [
+          f.numero,
+          f.cliente,
+          f.partitaIva,
+          f.dataEmissione,
+          f.dataScadenza,
+          String(f.imponibile),
+          String(f.iva),
+          String(f.totale),
+          this.formatEuro(f.imponibile),
+          this.formatEuro(f.iva),
+          this.formatEuro(f.totale),
+          statusLabel,
+        ]
+          .join(' ')
+          .toLowerCase();
+      return searchable.includes(query);
+    });
   });
 
   protected readonly fattureColumns: ExoTableColumn<Fattura>[] = [

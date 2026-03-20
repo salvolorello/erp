@@ -1,0 +1,20 @@
+<footer class="detail-panel-footer">
+  <div class="detail-panel-footer__note">
+    <mat-icon fontIcon="info" class="detail-panel-footer__note-icon"></mat-icon>
+    <span>{{ note() }}</span>
+  </div>
+  <div class="detail-panel-footer__summary">
+    <div class="detail-panel-footer__summary-row">
+      <span class="detail-panel-footer__summary-label">Imponibile</span>
+      <span class="detail-panel-footer__summary-value">{{ formatEuro()(imponibile()) }}</span>
+    </div>
+    <div class="detail-panel-footer__summary-row">
+      <span class="detail-panel-footer__summary-label">IVA (22%)</span>
+      <span class="detail-panel-footer__summary-value">{{ formatEuro()(iva()) }}</span>
+    </div>
+    <div class="detail-panel-footer__summary-row detail-panel-footer__summary-row--total">
+      <span class="detail-panel-footer__summary-label">TOTALE FATTURA</span>
+      <span class="detail-panel-footer__summary-totale">{{ formatEuro()(totale()) }}</span>
+    </div>
+  </div>
+</footer>

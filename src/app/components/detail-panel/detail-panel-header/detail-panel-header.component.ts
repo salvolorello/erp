@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
 import type { Fattura } from '../../../models/fattura/fattura.model';
+import { StatusBadgeComponent } from '../../status-badge';
 
 /**
  * ExoERP Detail Panel Header — Spec 5.1
@@ -10,7 +10,7 @@ import type { Fattura } from '../../../models/fattura/fattura.model';
 @Component({
   selector: 'app-detail-panel-header',
   standalone: true,
-  imports: [MatIconModule],
+  imports: [StatusBadgeComponent],
   templateUrl: './detail-panel-header.component.html',
   styleUrl: './detail-panel-header.component.scss',
 })

@@ -1,5 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import type { ExoTableColumn } from '../table.model';
+import { StatusBadgeComponent } from '../../status-badge';
 
 /**
  * ExoERP Table Row — Design System 4
@@ -8,6 +9,7 @@ import type { ExoTableColumn } from '../table.model';
 @Component({
   selector: 'tr[app-table-row]',
   standalone: true,
+  imports: [StatusBadgeComponent],
   host: {
     'class': 'exo-table-row',
     '[class.exo-table-row--selected]': 'selected()',
@@ -43,6 +45,11 @@ export class ExoTableRowComponent<T = unknown> {
     const labels = this.statusLabels();
     const label = val != null ? labels[String(val)] : undefined;
     return label ?? String(val ?? '');
+  }
+
+  protected statusKey(col: ExoTableColumn<T>): string {
+    const v = this.getValue(col.valueKey);
+    return v != null ? String(v) : '';
   }
 
   protected formatValue(col: ExoTableColumn<T>): string {

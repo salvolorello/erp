@@ -31,9 +31,7 @@
               <span class="exo-table__vat">{{ getValue(row, col.subKey) }}</span>
             }
           } @else if (col.type === 'status') {
-            <span class="status-badge status-badge--{{ getValue(row, col.valueKey) }}">
-              {{ getStatusLabel(row, col) }}
-            </span>
+            <app-status-badge [status]="statusKey(row, col)" [label]="getStatusLabel(row, col)" />
           } @else if (col.type === 'codice') {
             <span class="exo-table__codice">{{ getValue(row, col.valueKey) }}</span>
           } @else if (col.type === 'descrizione') {

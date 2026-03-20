@@ -3,6 +3,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ExoButtonComponent } from '../button';
+import { StatusBadgeComponent } from '../status-badge';
 import type { ExoTableColumn, ExoTableRowAction } from './table.model';
 
 /**
@@ -13,7 +14,7 @@ import type { ExoTableColumn, ExoTableRowAction } from './table.model';
 @Component({
   selector: 'app-table',
   standalone: true,
-  imports: [MatTableModule, MatIconModule, MatTooltipModule, ExoButtonComponent],
+  imports: [MatTableModule, MatIconModule, MatTooltipModule, ExoButtonComponent, StatusBadgeComponent],
   host: {
     'class': 'exo-table-wrapper',
   },
@@ -66,6 +67,12 @@ export class ExoTableComponent<T = unknown> {
     const labels = this.statusLabels();
     const label = val != null ? labels[String(val)] : undefined;
     return label ?? String(val ?? '');
+  }
+
+  /** Chiave stato per `app-status-badge` */
+  protected statusKey(row: T, col: ExoTableColumn<T>): string {
+    const v = this.getValue(row, col.valueKey);
+    return v != null ? String(v) : '';
   }
 
   protected formatValue(row: T, col: ExoTableColumn<T>): string {

@@ -170,48 +170,6 @@
   color: inherit;
 }
 
-/* Status badge — padding 4px 10px, border-radius 20px, ::before dot 5×5px, Inter 11px 700, letter-spacing 0.2px */
-.status-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  @extend.text-xs-bold;
-  font-size: 11px !important;
-  letter-spacing: 0.2px !important;
-  white-space: nowrap;
-
-  &::before {
-    content: '';
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: middle;
-  }
-
-  &--paid {
-    color: #087343;
-    background: var(--green-bg);
-    &::before { background: #087343; }
-  }
-  &--pending {
-    color: #A05200;
-    background: var(--orange-bg);
-    &::before { background: #A05200; }
-  }
-  &--overdue {
-    color: #A31929;
-    background: var(--red-bg);
-    &::before { background: #A31929; }
-  }
-  &--draft {
-    color: var(--slate);
-    background: var(--slate-bg);
-    &::before { background: var(--slate); }
-  }
-}
-
 /* Detail table (5.2) — codice, descrizione, quantita, prezzo, totaleRiga */
 .exo-table__codice {
   @extend .text-mono-sm;

@@ -15,9 +15,7 @@
           }
         }
         @case ('status') {
-          <span class="status-badge status-badge--{{ getValue(col.valueKey) }}">
-            {{ getStatusLabel(col) }}
-          </span>
+          <app-status-badge [status]="statusKey(col)" [label]="getStatusLabel(col)" />
         }
         @default {
           {{ formatValue(col) }}

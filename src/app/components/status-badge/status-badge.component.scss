@@ -1,0 +1,64 @@
+/**
+ * ExoERP Status Badge — pill + dot (stesso spec tabella / detail header)
+ */
+@use '../../../styles/typography' as *;
+
+.exo-status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  @extend .text-xs-bold;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  &--paid {
+    color: #087343;
+    background: var(--green-bg);
+    &::before {
+      background: #087343;
+    }
+  }
+
+  &--pending {
+    color: #a05200;
+    background: var(--orange-bg);
+    &::before {
+      background: #a05200;
+    }
+  }
+
+  &--overdue {
+    color: #a31929;
+    background: var(--red-bg);
+    &::before {
+      background: #a31929;
+    }
+  }
+
+  &--draft {
+    color: var(--slate);
+    background: var(--slate-bg);
+    &::before {
+      background: var(--slate);
+    }
+  }
+
+  &--unknown {
+    color: var(--slate);
+    background: var(--slate-bg);
+    &::before {
+      background: var(--slate);
+    }
+  }
+}

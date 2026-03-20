@@ -17,9 +17,10 @@
       </div>
       <div class="detail-panel-header__meta-item">
         <span class="detail-panel-header__meta-label">STATO</span>
-        <span class="status-badge status-badge--{{ fattura().status }}">
-          {{ statusLabels()[fattura().status] || fattura().status }}
-        </span>
+        <app-status-badge
+          [status]="fattura().status"
+          [label]="statusLabels()[fattura().status] || fattura().status"
+        />
       </div>
       <div class="detail-panel-header__meta-item">
         <span class="detail-panel-header__meta-label">TOTALE FATTURA</span>

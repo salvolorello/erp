@@ -1,0 +1,28 @@
+@for (col of columns(); track col.key) {
+  @if (col.type === 'actions') {
+    <td class="exo-table__cell exo-table__cell--actions" (click)="$event.stopPropagation()">
+      <div class="exo-table-row__actions">
+        <ng-content select="[actions]" />
+      </div>
+    </td>
+  } @else {
+    <td class="exo-table__cell" [class]="'exo-table__cell--' + col.type">
+      @switch (col.type) {
+        @case ('cliente') {
+          <span class="exo-table__cliente">{{ getValue(col.valueKey) }}</span>
+          @if (col.subKey) {
+            <span class="exo-table__vat">{{ getValue(col.subKey) }}</span>
+          }
+        }
+        @case ('status') {
+          <span class="status-badge status-badge--{{ getValue(col.valueKey) }}">
+            {{ getStatusLabel(col) }}
+          </span>
+        }
+        @default {
+          {{ formatValue(col) }}
+        }
+      }
+    </td>
+  }
+}

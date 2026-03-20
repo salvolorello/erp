@@ -1,0 +1,14 @@
+<div class="panel-header" [class.panel-header--handset]="isHandset()">
+  <div class="panel-header__title-block">
+    <h2 class="text-h2 panel-header__title">{{ title() }}</h2>
+    @if (subtitle()) {
+      <span class="text-caption panel-header__sub">{{ subtitle() }}</span>
+    }
+  </div>
+  @if (chip()) {
+    <span class="text-chip panel-header__chip">{{ chip() }}</span>
+  }
+  <div class="panel-header__actions">
+    <ng-content></ng-content>
+  </div>
+</div>

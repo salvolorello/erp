@@ -1,0 +1,27 @@
+{
+  "status": 200,
+  "data": [
+    {
+      "label": "PRINCIPALE",
+      "items": [
+        { "label": "Dashboard", "route": "/", "icon": "dashboard" },
+        { "label": "Fatture", "route": "/fatture", "icon": "receipt", "badge": 23 },
+        { "label": "Ordini", "route": "/ordini", "icon": "shopping_cart", "badge": 5, "badgeVariant": "warn" },
+        { "label": "Scadenziario", "route": "/scadenziario", "icon": "event" }
+      ]
+    },
+    {
+      "label": "CONTABILITÀ",
+      "items": [
+        { "label": "Clienti", "route": "/clienti", "icon": "people" },
+        { "label": "Fornitori", "route": "/fornitori", "icon": "business" }
+      ]
+    },
+    {
+      "label": "SISTEMA",
+      "items": [
+        { "label": "Impostazioni", "route": "/impostazioni", "icon": "settings" }
+      ]
+    }
+  ]
+}

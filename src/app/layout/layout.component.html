@@ -1,0 +1,16 @@
+<div class="layout">
+  <app-exo-sidebar [user]="user()" />
+
+  <app-exo-topbar
+    title="Gestione Fatture"
+    subtitle="Anno corrente"
+    [user]="user()"
+    [notificationCount]="notificationCount()"
+    [mailCount]="mailCount()"
+  />
+
+  <!-- Main content -->
+  <main class="main">
+    <router-outlet />
+  </main>
+</div>

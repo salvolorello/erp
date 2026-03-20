@@ -1,0 +1,89 @@
+/**
+ * ExoERP Design System — Tipografia
+ * Syne (display), Inter (body), JetBrains Mono (numeri/codici)
+ * Font-weight: variabili --fw-* da design-tokens
+ */
+
+/* text/display — Logo, display hero */
+.text-display {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: var(--fw-extrabold);
+}
+
+/* text/h1 — Page title, sidebar logo */
+.text-h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: var(--fw-bold);
+}
+
+/* text/h2 — Panel title */
+.text-h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14.5px;
+  font-weight: var(--fw-bold);
+}
+
+/* text/body-lg — Corpo tabella principale */
+.text-body-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: var(--fw-regular);
+}
+
+/* text/body — Label, body generico */
+.text-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: var(--fw-regular);
+}
+
+.text-body-semibold {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+}
+
+/* text/caption — Sottotitoli, VAT, unit */
+.text-caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: var(--fw-regular);
+}
+
+/* text/xs — Badge label, sezioni sidebar */
+.text-xs {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: var(--fw-semibold);
+}
+
+.text-xs-bold {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+}
+
+/* text/mono-lg — KPI value */
+.text-mono-lg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 21px;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.5px;
+}
+
+/* text/mono — Importi tabella, numero fattura */
+.text-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  font-weight: var(--fw-bold);
+}
+
+/* text/mono-sm — Codice articolo, P.IVA */
+.text-mono-sm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: var(--fw-regular);
+}
+

@@ -1,0 +1,17 @@
+/**
+ * ExoERP Layout — Sidebar, Topbar, Main
+ * Struttura a 3 zone: position fixed + margin offset
+ */
+
+.layout {
+  min-height: 100vh;
+}
+
+/* === MAIN CONTENT === */
+.main {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--topbar-h);
+  min-height: calc(100vh - var(--topbar-h));
+  padding: 28px 30px;
+  background: var(--surface);
+}

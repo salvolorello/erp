@@ -1,0 +1,123 @@
+import {
+  AfterViewChecked,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+  ViewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of, startWith } from 'rxjs';
+import { ExoButtonComponent } from '../../components/button';
+import { SearchBoxComponent } from '../../components/search-box';
+import { KpiCardComponent } from '../../components/kpi-card';
+import { ExoTableComponent, type ExoTableColumn } from '../../components/table';
+import { ExoPanelHeaderComponent } from '../../components/panel-header';
+import { FattureApiService } from '../../services/api/fatture-api.service';
+import { KpiApiService } from '../../services/api/kpi-api.service';
+import type { Fattura } from '../../models/fattura/fattura.model';
+import type { Kpi } from '../../models/kpi/kpi.model';
+
+type FattureState = { data: Fattura[]; loading: boolean };
+
+@Component({
+  selector: 'app-fatture',
+  standalone: true,
+  imports: [ExoButtonComponent, KpiCardComponent, SearchBoxComponent, ExoTableComponent, ExoPanelHeaderComponent],
+  templateUrl: './fatture.component.html',
+  styleUrl: './fatture.component.scss',
+})
+export class FattureComponent implements AfterViewChecked {
+  private readonly fattureApi = inject(FattureApiService);
+  private readonly kpiApi = inject(KpiApiService);
+
+  /** KPI cards da API */
+  protected readonly kpiList = toSignal(
+    this.kpiApi.getKpi().pipe(
+      map((res) => res.data),
+      catchError(() => of<Kpi[]>([])),
+      startWith<Kpi[] | null>(null)
+    ),
+    { initialValue: null as Kpi[] | null }
+  );
+
+  @ViewChild('detailPanel') detailPanelRef?: ElementRef<HTMLElement>;
+  private shouldScrollToDetail = false;
+
+  protected readonly fattureState = toSignal(
+    this.fattureApi.getFatture().pipe(
+      map((res) => ({ data: res.data, loading: false })),
+      catchError(() => of<FattureState>({ data: [], loading: false })),
+      startWith<FattureState>({ data: [], loading: true })
+    ),
+    { initialValue: { data: [] as Fattura[], loading: true } as FattureState }
+  );
+
+  protected readonly fatture = computed(() => this.fattureState()?.data ?? []);
+  protected readonly loading = computed(() => this.fattureState()?.loading ?? true);
+  protected readonly searchQuery = signal('');
+  protected readonly selectedFattura = signal<Fattura | null>(null);
+
+  protected readonly filteredFatture = computed(() => {
+    const query = this.searchQuery().toLowerCase().trim();
+    const list = this.fatture();
+    if (!query) return list;
+    return list.filter(
+      (f) =>
+        f.numero.toLowerCase().includes(query) ||
+        f.cliente.toLowerCase().includes(query) ||
+        f.partitaIva.includes(query)
+    );
+  });
+
+  protected readonly fattureColumns: ExoTableColumn<Fattura>[] = [
+    { key: 'numero', label: 'N° Fattura', type: 'numero', valueKey: 'numero' },
+    { key: 'cliente', label: 'Cliente', type: 'cliente', valueKey: 'cliente', subKey: 'partitaIva' },
+    { key: 'dataEmissione', label: 'Data Emissione', type: 'date', valueKey: 'dataEmissione' },
+    { key: 'dataScadenza', label: 'Scadenza', type: 'date', valueKey: 'dataScadenza' },
+    { key: 'imponibile', label: 'Imponibile', type: 'amount', valueKey: 'imponibile', formatter: (v) => this.formatEuro(Number(v)) },
+    { key: 'iva', label: 'IVA', type: 'iva', valueKey: 'iva', formatter: (v) => this.formatEuro(Number(v)) },
+    { key: 'totale', label: 'Totale', type: 'amount', valueKey: 'totale', formatter: (v) => this.formatEuro(Number(v)) },
+    { key: 'status', label: 'Stato', type: 'status', valueKey: 'status' },
+    { key: 'actions', label: '', type: 'actions', isActions: true },
+  ];
+
+  protected readonly statusLabels: Record<string, string> = {
+    paid: 'Pagata',
+    pending: 'In Attesa',
+    overdue: 'Scaduta',
+    draft: 'Bozza',
+  };
+
+  selectFattura(fattura: Fattura): void {
+    this.selectedFattura.set(fattura);
+    this.shouldScrollToDetail = true;
+  }
+
+  ngAfterViewChecked(): void {
+    if (this.shouldScrollToDetail && this.detailPanelRef?.nativeElement) {
+      this.detailPanelRef.nativeElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
+      this.shouldScrollToDetail = false;
+    }
+  }
+
+  formatEuro(value: number): string {
+    return new Intl.NumberFormat('it-IT', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+    }).format(value);
+  }
+
+  /** Valore formattato per la KPI card (numero o valuta) */
+  formatKpiValue(kpi: Kpi): string | number {
+    if (kpi.formatAsCurrency && typeof kpi.value === 'number') {
+      return this.formatEuro(kpi.value);
+    }
+    return kpi.value;
+  }
+}

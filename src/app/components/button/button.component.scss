@@ -1,0 +1,135 @@
+/**
+ * ExoERP Button — Design System 3.3
+ * Material base + token ExoERP
+ */
+
+@use '../../../styles/typography' as *;
+
+/* Reset Material default styles */
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* === PRIMARY (CTA) === */
+/* Background: linear-gradient 135deg #4361EE → #3A0CA3 */
+/* Hover: brightness(1.05) + shadow-accent */
+.exo-btn--primary {
+  @extend .text-body-semibold;
+  height: 36px !important;
+  padding: 0 20px !important;
+  border-radius: var(--r-sm) !important;
+  border: none !important;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  color: white !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  transition: filter var(--t), box-shadow var(--t) !important;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.05);
+    box-shadow: var(--shadow-accent);
+  }
+}
+
+/* === GHOST (Secondary) === */
+/* Background: transparent, border --border-2 */
+/* Hover: background --surface-2 */
+.exo-btn--ghost {
+  @extend .text-body;
+  height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: var(--r-sm) !important;
+  border: var(--border-2) !important;
+  background: transparent !important;
+  font-weight: var(--fw-medium) !important;
+  color: var(--ink-3) !important;
+  white-space: nowrap !important;
+  transition: background var(--t) !important;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-2) !important;
+  }
+}
+
+/* === ICON-BTN (Topbar) === */
+/* 36×36px, border-radius 50%, transparent → surface-2 on hover */
+.exo-btn--icon-btn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ink-3) !important;
+  transition: background var(--t), color var(--t) !important;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-2) !important;
+    color: var(--ink) !important;
+  }
+}
+
+/* Notif dot */
+.exo-btn--icon-btn.exo-btn--notif {
+  position: relative;
+}
+
+.exo-btn__notif-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--notif-red);
+  border: 2px solid var(--card);
+}
+
+/* Badge numerico */
+.exo-btn--icon-btn.exo-btn--badge {
+  position: relative;
+}
+
+.exo-btn__badge {
+  @extend .text-mono-sm;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--notif-red);
+  border: 2px solid var(--card);
+  font-size: 10px !important;
+  font-weight: var(--fw-bold) !important;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === ICON-ACT (Row) === */
+/* 30×30px, border-radius 7px, border --border-2 */
+/* Hover: border/color --accent, bg #EEF1FD */
+.exo-btn--icon-act {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  border: var(--border-2) !important;
+  background: transparent !important;
+  color: var(--ink-3) !important;
+  transition: border-color var(--t), color var(--t), background var(--t) !important;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: #EEF1FD !important;
+  }
+}

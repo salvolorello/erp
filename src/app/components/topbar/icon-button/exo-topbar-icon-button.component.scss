@@ -1,0 +1,27 @@
+.topbar-icon-btn {
+  position: relative;
+  overflow: visible !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ink-3) !important;
+  transition: background var(--t), color var(--t) !important;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-2) !important;
+    color: var(--ink) !important;
+  }
+}
+
+.topbar-icon-btn__indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}

@@ -1,0 +1,33 @@
+@if (isIconVariant) {
+  <button
+    mat-icon-button
+    [type]="type()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel()"
+    [class.exo-btn]="true"
+    [class.exo-btn--icon-btn]="variant() === 'icon-btn'"
+    [class.exo-btn--icon-act]="variant() === 'icon-act'"
+    [class.exo-btn--notif]="hasNotif()"
+    [class.exo-btn--badge]="hasBadge()"
+  >
+    @if (hasNotif()) {
+      <span class="exo-btn__notif-dot" aria-hidden="true"></span>
+    }
+    @if (hasBadge()) {
+      <span class="exo-btn__badge" aria-hidden="true">{{ badgeValue() }}</span>
+    }
+    <ng-content />
+  </button>
+} @else {
+  <button
+    mat-button
+    [type]="type()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel()"
+    [class.exo-btn]="true"
+    [class.exo-btn--primary]="variant() === 'primary'"
+    [class.exo-btn--ghost]="variant() === 'ghost'"
+  >
+    <ng-content />
+  </button>
+}

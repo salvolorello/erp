@@ -1,0 +1,56 @@
+@use '../../../../styles/typography' as *;
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--t), border-color var(--t);
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--muted-2);
+  }
+}
+
+.user-chip__avatar {
+  @extend.text-xs-bold;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-chip__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.user-chip__name {
+  @extend.text-body-semibold;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.user-chip__role {
+  @extend.text-caption;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.user-chip__chevron {
+  color: var(--muted);
+  flex-shrink: 0;
+}

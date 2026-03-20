@@ -1,0 +1,118 @@
+{
+  "status": 200,
+  "data": [
+    {
+      "id": "1",
+      "numero": "FT-2025-0144",
+      "cliente": "Gamma Logistics",
+      "partitaIva": "IT12345678901",
+      "dataEmissione": "15/01/2025",
+      "dataScadenza": "14/02/2025",
+      "imponibile": 3265.57,
+      "iva": 718.43,
+      "totale": 3984,
+      "status": "overdue",
+      "righe": [
+        { "codice": "SRV-001", "descrizione": "Consulenza logistica", "unitaMisura": "ore", "quantita": 16, "prezzoUnitario": 95.5, "ivaPercentuale": 22, "totaleRiga": 1864.96 },
+        { "codice": "SRV-002", "descrizione": "Analisi processi", "unitaMisura": "ore", "quantita": 8, "prezzoUnitario": 120, "ivaPercentuale": 22, "totaleRiga": 1171.2 },
+        { "codice": "SRV-003", "descrizione": "Formazione team", "unitaMisura": "gg", "quantita": 2, "prezzoUnitario": 615.21, "ivaPercentuale": 22, "totaleRiga": 947.84 }
+      ]
+    },
+    {
+      "id": "2",
+      "numero": "FT-2025-0143",
+      "cliente": "Alpha Tech S.r.l.",
+      "partitaIva": "IT98765432109",
+      "dataEmissione": "12/01/2025",
+      "dataScadenza": "11/02/2025",
+      "imponibile": 2450,
+      "iva": 539,
+      "totale": 2989,
+      "status": "paid",
+      "righe": [
+        { "codice": "SW-101", "descrizione": "Licenza software ERP", "unitaMisura": "anno", "quantita": 1, "prezzoUnitario": 2000, "ivaPercentuale": 22, "totaleRiga": 2440 },
+        { "codice": "SRV-010", "descrizione": "Installazione e configurazione", "unitaMisura": "ore", "quantita": 5, "prezzoUnitario": 90, "ivaPercentuale": 22, "totaleRiga": 549 }
+      ]
+    },
+    {
+      "id": "3",
+      "numero": "FT-2025-0142",
+      "cliente": "Beta Consulting",
+      "partitaIva": "IT11223344556",
+      "dataEmissione": "10/01/2025",
+      "dataScadenza": "09/02/2025",
+      "imponibile": 1850,
+      "iva": 407,
+      "totale": 2257,
+      "status": "pending",
+      "righe": [
+        { "codice": "SRV-020", "descrizione": "Audit aziendale", "unitaMisura": "gg", "quantita": 5, "prezzoUnitario": 370, "ivaPercentuale": 22, "totaleRiga": 2257 }
+      ]
+    },
+    {
+      "id": "4",
+      "numero": "FT-2025-0141",
+      "cliente": "Delta Imports",
+      "partitaIva": "IT77889900112",
+      "dataEmissione": "08/01/2025",
+      "dataScadenza": "07/02/2025",
+      "imponibile": 4200,
+      "iva": 924,
+      "totale": 5124,
+      "status": "paid",
+      "righe": [
+        { "codice": "HW-501", "descrizione": "Server rack 1U", "unitaMisura": "pz", "quantita": 2, "prezzoUnitario": 1200, "ivaPercentuale": 22, "totaleRiga": 2928 },
+        { "codice": "HW-502", "descrizione": "Switch 24 porte", "unitaMisura": "pz", "quantita": 1, "prezzoUnitario": 450, "ivaPercentuale": 22, "totaleRiga": 549 },
+        { "codice": "SRV-030", "descrizione": "Manutenzione annuale", "unitaMisura": "anno", "quantita": 1, "prezzoUnitario": 1352.46, "ivaPercentuale": 22, "totaleRiga": 1647 }
+      ]
+    },
+    {
+      "id": "5",
+      "numero": "FT-2025-0140",
+      "cliente": "Epsilon Solutions",
+      "partitaIva": "IT33445566778",
+      "dataEmissione": "05/01/2025",
+      "dataScadenza": "04/02/2025",
+      "imponibile": 1200,
+      "iva": 264,
+      "totale": 1464,
+      "status": "draft",
+      "righe": [
+        { "codice": "SRV-040", "descrizione": "Supporto tecnico", "unitaMisura": "ore", "quantita": 12, "prezzoUnitario": 100, "ivaPercentuale": 22, "totaleRiga": 1464 }
+      ]
+    },
+    {
+      "id": "6",
+      "numero": "FT-2025-0139",
+      "cliente": "Omega Group",
+      "partitaIva": "IT99001122334",
+      "dataEmissione": "02/01/2025",
+      "dataScadenza": "01/02/2025",
+      "imponibile": 5670,
+      "iva": 1247.4,
+      "totale": 6917.4,
+      "status": "overdue",
+      "righe": [
+        { "codice": "PRJ-001", "descrizione": "Progetto digitalizzazione", "unitaMisura": "gg", "quantita": 15, "prezzoUnitario": 450, "ivaPercentuale": 22, "totaleRiga": 8235 },
+        { "codice": "SRV-050", "descrizione": "Sconto applicato", "unitaMisura": "pz", "quantita": 1, "prezzoUnitario": -1317.6, "ivaPercentuale": 22, "totaleRiga": -1607.6 }
+      ]
+    },
+    {
+      "id": "7",
+      "numero": "FT-2025-0138",
+      "cliente": "Sigma Industries",
+      "partitaIva": "IT55667788990",
+      "dataEmissione": "28/12/2024",
+      "dataScadenza": "27/01/2025",
+      "imponibile": 3100,
+      "iva": 682,
+      "totale": 3782,
+      "status": "paid",
+      "righe": [
+        { "codice": "SW-200", "descrizione": "Modulo CRM", "unitaMisura": "licenza", "quantita": 10, "prezzoUnitario": 250, "ivaPercentuale": 22, "totaleRiga": 3050 },
+        { "codice": "SRV-060", "descrizione": "Formazione utenti", "unitaMisura": "ore", "quantita": 2, "prezzoUnitario": 75, "ivaPercentuale": 22, "totaleRiga": 183 },
+        { "codice": "SRV-061", "descrizione": "Documentazione", "unitaMisura": "pz", "quantita": 1, "prezzoUnitario": 112.5, "ivaPercentuale": 22, "totaleRiga": 137.25 }
+      ]
+    }
+  ]
+}

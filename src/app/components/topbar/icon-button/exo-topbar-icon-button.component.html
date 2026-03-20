@@ -1,0 +1,14 @@
+<button
+  mat-icon-button
+  type="button"
+  [attr.aria-label]="ariaLabel()"
+  class="topbar-icon-btn"
+>
+  <mat-icon [fontIcon]="icon()"></mat-icon>
+  @if (hasNotif()) {
+    <app-exo-notif-dot class="topbar-icon-btn__indicator" />
+  }
+  @if (hasBadge()) {
+    <app-exo-notif-dot [value]="badgeValue()" class="topbar-icon-btn__indicator" />
+  }
+</button>

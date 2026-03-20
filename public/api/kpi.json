@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "data": [
+    {
+      "label": "FATTURE EMESSE",
+      "value": 7,
+      "formatAsCurrency": false,
+      "icon": "document",
+      "trend": "+80%",
+      "trendDirection": "up",
+      "variant": "green"
+    },
+    {
+      "label": "INCASSATO",
+      "value": 11801,
+      "formatAsCurrency": true,
+      "icon": "check",
+      "trend": "+8%",
+      "trendDirection": "up",
+      "variant": "green"
+    },
+    {
+      "label": "IN ATTESA",
+      "value": 2257,
+      "formatAsCurrency": true,
+      "icon": "wait",
+      "trend": "40%",
+      "trendDirection": "down",
+      "variant": "orange"
+    },
+    {
+      "label": "SCADUTO",
+      "value": 10901.4,
+      "formatAsCurrency": true,
+      "icon": "warning",
+      "trend": "15%",
+      "trendDirection": "down",
+      "variant": "red"
+    }
+  ]
+}

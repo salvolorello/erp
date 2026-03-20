@@ -1,0 +1,95 @@
+/**
+ * ExoSidebar — Design System 2.2
+ * Material mat-nav-list + token ExoERP
+ * Fixed overlay: 256×100vh, gradiente radiale, shadow/sidebar
+ */
+
+@use '../../../styles/typography' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: radial-gradient(ellipse at top left, var(--ink-2) 0%, var(--ink) 100%);
+  box-shadow: var(--shadow-sidebar);
+  z-index: 100;
+}
+
+.sidebar__logo {
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-text {
+  color: white;
+}
+
+.sidebar__nav {
+  flex: 1;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+
+  mat-nav-list {
+    --mdc-list-list-item-container-color: transparent;
+    --mdc-list-list-item-label-text-color: var(--sidebar-muted);
+    --mdc-list-list-item-hover-label-text-color: var(--sidebar-muted-hover);
+    --mdc-list-list-item-focus-label-text-color: var(--sidebar-muted-hover);
+    --mdc-list-list-item-selected-container-color: transparent;
+    --mdc-list-list-item-selected-label-text-color: var(--sidebar-active-text);
+    --mat-list-list-item-outline-color: transparent;
+    padding: 0;
+  }
+
+}
+
+.section-label {
+  @extend .text-xs;
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  color: var(--sidebar-muted);
+  text-transform: uppercase;
+  padding: 16px 14px 8px;
+  margin: 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+.sidebar__footer {
+  margin-top: auto;
+  padding: 16px 14px;
+  border-top: 1px solid rgba(94, 107, 138, 0.25);
+}
+
+.sidebar__logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  color: var(--sidebar-muted);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color var(--t);
+
+  .sidebar__logout-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: var(--sidebar-muted-hover);
+  }
+}

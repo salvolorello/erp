@@ -1,0 +1,15 @@
+@use '../../../../styles/typography' as *;
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @extend .text-xs-bold;
+  font-size: 11px;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}

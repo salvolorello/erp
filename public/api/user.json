@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "data": {
+    "id": "usr-001",
+    "nome": "Marco",
+    "cognome": "Rossi",
+    "email": "marco.rossi@exoerp.it",
+    "ruolo": "Amministratore"
+  }
+}

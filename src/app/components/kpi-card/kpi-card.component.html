@@ -1,0 +1,24 @@
+<mat-card
+  class="kpi-card"
+  [class]="'kpi-card--' + variant()"
+  appearance="raised"
+>
+  <mat-card-content class="kpi-card__inner">
+    <div class="kpi-card__icon" [class]="'kpi-card__icon--' + icon()">
+      <mat-icon [fontIcon]="getMaterialIcon(icon())"></mat-icon>
+    </div>
+    <div class="kpi-card__content">
+      <span class="text-mono-lg kpi-card__value">{{ value() }}</span>
+      <span class="kpi-card__label">{{ label() }}</span>
+    </div>
+    @if (trend()) {
+      <span class="kpi-card__trend" [class]="'kpi-card__trend--' + trendDirection()">{{ trend() }}</span>
+    }
+  </mat-card-content>
+  <div class="kpi-card__progress">
+    <span
+      class="kpi-card__progress-fill"
+      [style.--progress-width]="progress + '%'"
+    ></span>
+  </div>
+</mat-card>

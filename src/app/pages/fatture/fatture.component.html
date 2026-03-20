@@ -1,0 +1,138 @@
+<div class="fatture-page">
+  <!-- KPI Row — flex-wrap, min-width evita sovrapposizione value/trend -->
+  <div class="kpi-grid">
+    @for (item of (kpiList() ?? []); track item.label) {
+      <app-kpi-card
+        [value]="formatKpiValue(item)"
+        [label]="item.label"
+        [icon]="item.icon"
+        [trend]="item.trend ?? null"
+        [trendDirection]="item.trendDirection ?? 'up'"
+        [variant]="item.variant"
+      />
+    }
+  </div>
+
+  <!-- Panel Elenco Fatture -->
+  <div class="panel">
+    <app-panel-header
+      title="Elenco Fatture"
+      subtitle="Fatture emesse nell'anno corrente"
+      [chip]="filteredFatture().length + ' TOTALI'"
+    >
+      <app-search-box
+        placeholder="Cerca fattura, cliente..."
+        [value]="searchQuery()"
+        (valueChange)="searchQuery.set($event)"
+      />
+      <app-button variant="ghost">Filtri</app-button>
+      <app-button variant="primary">+ Nuova Fattura</app-button>
+    </app-panel-header>
+
+    <app-table
+      [data]="filteredFatture()"
+      [columns]="$any(fattureColumns)"
+      [loading]="loading()"
+      [selectedId]="selectedFattura()?.id ?? null"
+      [statusLabels]="statusLabels"
+      (rowClick)="selectFattura($any($event))"
+    >
+      <!-- <ng-template #actions let-row>
+        <app-button variant="icon-act" ariaLabel="Visualizza">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </app-button>
+        <app-button variant="icon-act" ariaLabel="Stampa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+        </app-button>
+        <app-button variant="icon-act" ariaLabel="Menu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg>
+        </app-button>
+      </ng-template> -->
+    </app-table>
+  </div>
+
+  <!-- Panel Dettaglio Fattura -->
+  @if (selectedFattura(); as fattura) {
+    <div class="detail-panel detail-panel--anim" #detailPanel>
+      <header class="detail-panel__header">
+        <div class="detail-panel__header-overlay detail-panel__header-overlay--1"></div>
+        <div class="detail-panel__header-overlay detail-panel__header-overlay--2"></div>
+        <div class="detail-panel__header-content">
+          <div class="detail-panel__meta">
+            <span class="detail-panel__num">{{ fattura.numero }}</span>
+            <span class="detail-panel__cliente">{{ fattura.cliente }}</span>
+            <div class="detail-panel__meta-row">
+              <div class="detail-panel__meta-item">
+                <span class="detail-panel__meta-label">Emissione</span>
+                <span class="detail-panel__meta-value">{{ fattura.dataEmissione }}</span>
+              </div>
+              <div class="detail-panel__meta-item">
+                <span class="detail-panel__meta-label">Scadenza</span>
+                <span class="detail-panel__meta-value">{{ fattura.dataScadenza }}</span>
+              </div>
+              <div class="detail-panel__meta-item">
+                <span class="detail-panel__meta-label">Stato</span>
+                <span class="status-badge status-badge--{{ fattura.status }}">{{ statusLabels[fattura.status] }}</span>
+              </div>
+            </div>
+          </div>
+          <span class="detail-panel__totale">{{ formatEuro(fattura.totale) }}</span>
+        </div>
+      </header>
+
+      <div class="detail-panel__table-section">
+        <div class="detail-panel__table-header">Righe di Dettaglio</div>
+        <div class="table-wrapper">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Codice</th>
+                <th>Descrizione</th>
+                <th>Quantità</th>
+                <th>Prezzo Unit.</th>
+                <th>IVA</th>
+                <th>Totale</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of fattura.righe; track r.codice + r.descrizione) {
+                <tr>
+                  <td><span class="detail-table__codice">{{ r.codice }}</span></td>
+                  <td>
+                    <span class="detail-table__desc">{{ r.descrizione }}</span>
+                    <span class="detail-table__um">{{ r.unitaMisura }}</span>
+                  </td>
+                  <td class="detail-table__num">{{ r.quantita }}</td>
+                  <td class="detail-table__num">{{ formatEuro(r.prezzoUnitario) }}</td>
+                  <td class="detail-table__num">{{ r.ivaPercentuale }}%</td>
+                  <td class="detail-table__totale">{{ formatEuro(r.totaleRiga) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="detail-panel__footer">
+        <div class="detail-panel__note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span>Pagamento entro 30 giorni dalla data di emissione. Ritenuta d'acconto applicabile secondo normativa vigente.</span>
+        </div>
+        <div class="detail-panel__summary">
+          <div class="detail-panel__summary-row">
+            <span class="detail-panel__summary-label">Imponibile</span>
+            <span class="detail-panel__summary-value">{{ formatEuro(fattura.imponibile) }}</span>
+          </div>
+          <div class="detail-panel__summary-row">
+            <span class="detail-panel__summary-label">IVA (22%)</span>
+            <span class="detail-panel__summary-value">{{ formatEuro(fattura.iva) }}</span>
+          </div>
+          <div class="detail-panel__summary-row detail-panel__summary-row--total">
+            <span class="detail-panel__summary-label">TOTALE FATTURA</span>
+            <span class="detail-panel__summary-totale">{{ formatEuro(fattura.totale) }}</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  }
+</div>

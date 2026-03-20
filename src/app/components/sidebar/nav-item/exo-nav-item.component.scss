@@ -1,0 +1,58 @@
+@use '../../../../styles/typography' as *;
+
+:host {
+  display: contents;
+}
+
+a[mat-list-item] {
+  position: relative;
+  border-radius: var(--r-sm);
+  margin: 0 0 4px;
+  padding: 11px 14px;
+  min-height: unset;
+  height: auto;
+  color: var(--sidebar-muted);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--sidebar-active-text);
+    opacity: 0;
+    transition: opacity var(--t);
+  }
+
+  &:hover {
+    background: rgba(94, 107, 138, 0.12);
+    color: var(--sidebar-muted-hover);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &.nav-item--active {
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  span {
+    color: var(--muted);
+  }
+}
+
+.nav-item__icon {
+  color: var(--white);
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}

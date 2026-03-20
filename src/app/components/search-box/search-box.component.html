@@ -1,0 +1,10 @@
+<div class="exo-search-box">
+  <mat-icon class="exo-search-box__icon">search</mat-icon>
+  <input
+    type="text"
+    class="exo-search-box__input"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    (input)="onInput($event)"
+  />
+</div>

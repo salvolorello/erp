@@ -1,0 +1,17 @@
+<a
+  mat-list-item
+  [routerLink]="route()"
+  routerLinkActive="nav-item--active"
+  [routerLinkActiveOptions]="{ exact: true }"
+  class="nav-item"
+>
+  @if (icon(); as iconName) {
+    <mat-icon matListItemIcon [fontIcon]="iconName" class="nav-item__icon"></mat-icon>
+  }
+  <span matListItemTitle class="text-xs">{{ label() }}</span>
+  @if (badge() !== undefined) {
+    <span matListItemMeta>
+      <app-exo-nav-badge [value]="badge()!" [variant]="badgeVariant()" />
+    </span>
+  }
+</a>

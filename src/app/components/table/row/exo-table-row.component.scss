@@ -1,0 +1,133 @@
+/**
+ * ExoERP Table Row — Design System 4
+ * Padding 14px 18px, hover #F7F8FF, selected gradient + border-left accent
+ */
+
+@use '../../../../styles/typography' as *;
+
+:host {
+  cursor: pointer;
+  border-bottom: var(--border);
+  transition: background var(--t);
+
+  &:hover {
+    background: #F7F8FF;
+  }
+
+  &.exo-table-row--selected {
+    background: linear-gradient(90deg, #EEF1FD, #F5F7FF) !important;
+    border-left: 3px solid var(--accent);
+
+    .exo-table__cell:first-child {
+      padding-left: 15px;
+    }
+  }
+}
+
+.exo-table__cell {
+  padding: 14px 18px;
+  border: none;
+  vertical-align: middle;
+
+  &--actions {
+    width: 1%;
+    white-space: nowrap;
+  }
+}
+
+/* N° Fattura — JetBrains Mono 600 12.5px, --accent */
+.exo-table__cell--numero {
+  @extend .text-mono;
+  font-size: 12.5px !important;
+  font-weight: var(--fw-semibold) !important;
+  color: var(--accent) !important;
+  letter-spacing: 0.2px !important;
+}
+
+/* Cliente — Inter 600 13.5px, VAT sotto */
+.exo-table__cliente {
+  @extend .text-body-lg;
+  font-weight: var(--fw-semibold) !important;
+  color: var(--ink) !important;
+  display: block !important;
+}
+
+.exo-table__vat {
+  @extend .text-mono-sm;
+  font-size: 10.5px !important;
+  color: var(--muted) !important;
+  display: block !important;
+  margin-top: 2px !important;
+}
+
+/* Date — Inter 400 13.5px, --ink-3 */
+.exo-table__cell--date {
+  @extend .text-body-lg;
+  color: var(--ink-3) !important;
+}
+
+/* Amount — JetBrains Mono 700 13.5px, --ink */
+.exo-table__cell--amount {
+  @extend .text-mono;
+  color: var(--ink) !important;
+}
+
+/* IVA — JetBrains Mono 500 13.5px, --muted */
+.exo-table__cell--iva {
+  @extend .text-mono;
+  font-weight: var(--fw-medium) !important;
+  color: var(--muted) !important;
+}
+
+/* Row actions — opacity 0 default, 1 on hover */
+.exo-table-row__actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--t);
+}
+
+:host:hover .exo-table-row__actions {
+  opacity: 1;
+}
+
+/* Status badge */
+.status-badge {
+  @extend .text-xs-bold;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px !important;
+  letter-spacing: 0.2px !important;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  &--paid {
+    color: #087343;
+    background: var(--green-bg);
+    &::before { background: #087343; }
+  }
+  &--pending {
+    color: #A05200;
+    background: var(--orange-bg);
+    &::before { background: #A05200; }
+  }
+  &--overdue {
+    color: #A31929;
+    background: var(--red-bg);
+    &::before { background: #A31929; }
+  }
+  &--draft {
+    color: var(--slate);
+    background: var(--slate-bg);
+    &::before { background: var(--slate); }
+  }
+}

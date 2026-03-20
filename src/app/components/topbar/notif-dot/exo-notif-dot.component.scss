@@ -1,0 +1,17 @@
+@use '../../../../styles/typography' as *;
+
+.notif-dot {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: #F72585;
+  border: 2px solid var(--white);
+  @extend .text-mono;
+  font-size: 10px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

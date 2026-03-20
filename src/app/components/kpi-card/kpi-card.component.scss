@@ -1,0 +1,157 @@
+/**
+ * ExoERP KPI Card — Design System 3.1 + Material Design
+ * Spec: padding 20px 22px, border-radius 14px, icon 42×42 10px radius,
+ * progress bar 4px, hover translateY(-1px) + shadow/md, transition 0.18s
+ */
+
+@use '../../../styles/typography' as *;
+
+/* Host: riempie la cella del grid */
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* Override Material card con design tokens */
+/* Parent: grid con repeat(auto-fill, minmax(220px, 1fr)) + gap 16px */
+.kpi-card {
+  --mdc-elevated-card-container-color: var(--card);
+  --mdc-elevated-card-container-elevation: 0;
+  --mdc-elevated-card-container-shape: var(--r);
+  --mat-card-container-elevation: 0;
+
+  width: 100%;
+  background: var(--card) !important;
+  border-radius: var(--r) !important; /* 14px */
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform var(--t), box-shadow var(--t) !important; /* 0.18s cubic-bezier */
+  min-height: 110px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md) !important;
+  }
+
+  &--green {
+    border-bottom: 3px solid var(--green);
+    .kpi-card__progress-fill { background: var(--green); }
+  }
+  &--orange {
+    border-bottom: 3px solid var(--orange);
+    .kpi-card__progress-fill { background: var(--orange); }
+  }
+  &--red {
+    border-bottom: 3px solid var(--red);
+    .kpi-card__progress-fill { background: var(--red); }
+  }
+}
+
+.kpi-card__inner {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 20px 22px !important;
+  flex: 1;
+}
+
+/* Icon — spec: 42×42px, 10px border-radius, 10% opacity semantic color */
+.kpi-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  &--document {
+    background: rgba(67, 97, 238, 0.10);
+    color: var(--accent);
+  }
+  &--check {
+    background: rgba(14, 173, 105, 0.10);
+    color: var(--green);
+  }
+  &--wait {
+    background: rgba(247, 127, 0, 0.10);
+    color: var(--orange);
+  }
+  &--warning {
+    background: rgba(214, 40, 57, 0.10);
+    color: var(--red);
+  }
+}
+
+.kpi-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* KPI Value — spec: JetBrains Mono 700, 21px, letter-spacing -0.5px */
+.kpi-card__value {
+  @extend .text-mono-lg;
+  color: var(--ink);
+}
+
+/* Label — spec: Inter 600, 11px uppercase, letter-spacing 0.9px, --muted */
+.kpi-card__label {
+  @extend .text-caption;
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+}
+
+/* Trend badge — spec: JetBrains Mono 700, 11px, border-radius 20px */
+.kpi-card__trend {
+  @extend .text-mono-sm;
+  font-weight: var(--fw-bold);
+  border-radius: 20px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+
+  &--up {
+    color: #087343;
+    background: var(--green-bg);
+  }
+  &--down {
+    color: #A31929;
+    background: var(--red-bg);
+  }
+}
+
+/* Progress bar — spec: height 4px, border-radius 2px, bg --surface-2, fill semantic */
+.kpi-card__progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.kpi-card__progress-fill {
+  display: block;
+  height: 100%;
+  width: var(--progress-width, 70%);
+  border-radius: 2px;
+  animation: kpiProgressFill 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes kpiProgressFill {
+  from { width: 0; }
+  to { width: var(--progress-width, 70%); }
+}

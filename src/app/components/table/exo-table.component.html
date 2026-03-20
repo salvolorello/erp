@@ -1,0 +1,46 @@
+<div class="exo-table-scroll">
+  <table mat-table [dataSource]="dataSource()" class="exo-table">
+    @for (col of columns(); track col.key) {
+      <ng-container [matColumnDef]="col.key">
+        <th mat-header-cell *matHeaderCellDef class="exo-table__header-cell" [class.exo-table__header-cell--actions]="col.isActions">
+          {{ col.label }}
+        </th>
+        <td mat-cell *matCellDef="let row" class="exo-table__cell" [class]="'exo-table__cell--' + col.type" (click)="col.type === 'actions' ? $event.stopPropagation() : null">
+          @if (col.type === 'actions') {
+            @if (actionsTemplate) {
+              <div class="exo-table-row__actions">
+                <ng-container *ngTemplateOutlet="actionsTemplate; context: { $implicit: row }" />
+              </div>
+            }
+          } @else if (col.type === 'cliente') {
+            <span class="exo-table__cliente">{{ getValue(row, col.valueKey) }}</span>
+            @if (col.subKey) {
+              <span class="exo-table__vat">{{ getValue(row, col.subKey) }}</span>
+            }
+          } @else if (col.type === 'status') {
+            <span class="status-badge status-badge--{{ getValue(row, col.valueKey) }}">
+              {{ getStatusLabel(row, col) }}
+            </span>
+          } @else {
+            {{ formatValue(row, col) }}
+          }
+        </td>
+      </ng-container>
+    }
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns()" class="exo-table__header-row"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns()"
+      class="exo-table-row"
+      [class.exo-table-row--selected]="isSelected(row)"
+      (click)="onRowClick(row)"
+    ></tr>
+
+    <tr class="exo-table-row exo-table-row--loading" *matNoDataRow>
+      <td class="exo-table__loading" [attr.colspan]="columns().length">
+        {{ loading() ? 'Caricamento...' : 'Nessun dato' }}
+      </td>
+    </tr>
+  </table>
+</div>

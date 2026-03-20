@@ -1,0 +1,55 @@
+@use '../../../../styles/typography' as *;
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  color: var(--sidebar-muted);
+  transition: background var(--t);
+
+  &:hover {
+    background: rgba(94, 107, 138, 0.12);
+    color: var(--sidebar-muted-hover);
+  }
+}
+
+.user-row__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  @extend .text-xs-bold;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-row__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.user-row__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+
+.user-row__role {
+  font-size: 11px;
+  color: var(--sidebar-muted);
+}
+
+.user-row__icon {
+  font-size: 16px;
+  color: var(--sidebar-muted);
+  opacity: 0.8;
+}

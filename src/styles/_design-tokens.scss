@@ -1,0 +1,64 @@
+/**
+ * ExoERP Design System — Design Tokens
+ * v1.0 | Marzo 2025
+ * Palette, spaziatura, bordi, ombre
+ */
+
+:root {
+  /* === COLORI PRINCIPALI === */
+  --ink: #0B0F1A;
+  --ink-2: #1E2640;
+  --ink-3: #3D4668;
+  --muted: #8B96B8;
+  --muted-2: #C2C9E0;
+  --accent: #4361EE;
+  --accent-2: #3A0CA3;
+  --surface: #F0F2F8;
+  --surface-2: #E4E8F4;
+  --card: #FFFFFF;
+
+  /* === SIDEBAR (ExoERP 2.2) === */
+  --sidebar-muted: #5E6B8A;
+  --sidebar-muted-hover: #8B96B8;
+  --sidebar-active-bg: #262D47;
+  --sidebar-active-text: #6C85E9;
+
+  /* === COLORI SEMANTICI (stati) === */
+  --green: #0EAD69;
+  --green-bg: #E6F9F0;
+  --orange: #F77F00;
+  --orange-bg: #FFF3E0;
+  --red: #D62839;
+  --red-bg: #FDEAEA;
+  --slate: #64748B;
+  --slate-bg: #F1F5F9;
+  --notif-red: #F72585;
+  --white: #FFFFFF;
+
+  /* === FONT-WEIGHT === */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* === SPAZIATURA E LAYOUT === */
+  --sidebar-w: 256px;
+  --topbar-h: 60px;
+  --r: 14px;
+  --r-sm: 8px;
+  --kpi-card-min-w: 280px;
+
+  /* === BORDI === */
+  --border: 1px solid rgba(60, 80, 180, 0.10);
+  --border-2: 1px solid rgba(60, 80, 180, 0.18);
+
+  /* === OMBRE === */
+  --shadow-sm: 0 2px 12px rgba(11, 15, 26, 0.08);
+  --shadow-md: 0 8px 32px rgba(11, 15, 26, 0.13);
+  --shadow-sidebar: 0 0 40px rgba(11, 15, 26, 0.3);
+  --shadow-accent: 0 4px 16px rgba(67, 97, 238, 0.5);
+
+  /* === TRANSIZIONI === */
+  --t: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}

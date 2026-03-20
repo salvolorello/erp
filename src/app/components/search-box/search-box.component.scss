@@ -1,0 +1,55 @@
+/**
+ * ExoERP Search Box — Design System 3.4
+ * Material base (MatIcon) + token ExoERP
+ * Spec: 36px height, 12px padding, 8px radius, Inter 400 13px
+ * Resting: --surface, --border-2 | Focus: --card, --accent, box-shadow 0 0 0 3px rgba(67,97,238,0.12)
+ */
+
+@use '../../../styles/typography' as *;
+
+:host {
+  display: inline-block;
+  width: 100%;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.exo-search-box {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: var(--border-2);
+  background: var(--surface);
+  transition: border-color var(--t), background var(--t), box-shadow var(--t);
+
+  &:focus-within {
+    border-color: var(--accent);
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.12);
+  }
+}
+
+.exo-search-box__icon {
+  color: var(--muted);
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.exo-search-box__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  @extend .text-body;
+  color: var(--ink);
+  outline: none;
+
+  &::placeholder {
+    color: var(--muted);
+  }
+}

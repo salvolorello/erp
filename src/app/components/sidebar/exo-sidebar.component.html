@@ -1,0 +1,31 @@
+<div class="sidebar__logo">
+  <app-exo-logo-mark text="EX" />
+  <span class="text-h1 logo-text">ExoERP</span>
+</div>
+
+<nav class="sidebar__nav">
+  <mat-nav-list>
+    @for (section of navSections(); track section.label) {
+      <h3 mat-subheader class="section-label">{{ section.label }}</h3>
+      @for (item of section.items; track item.route) {
+        <app-exo-nav-item
+          [icon]="item.icon"
+          [label]="item.label"
+          [route]="item.route"
+          [badge]="item.badge"
+          [badgeVariant]="item.badgeVariant ?? 'default'"
+        />
+      }
+    }
+  </mat-nav-list>
+</nav>
+
+<div class="sidebar__footer">
+  @if (user(); as u) {
+    <app-exo-user-row [user]="u" [avatarInitials]="getAvatarInitials(u)" />
+  }
+  <a href="#" class="sidebar__logout">
+    <mat-icon fontIcon="logout" class="sidebar__logout-icon"></mat-icon>
+    Disconnetti
+  </a>
+</div>

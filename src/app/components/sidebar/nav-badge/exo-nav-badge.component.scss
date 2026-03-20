@@ -1,0 +1,13 @@
+@use '../../../../styles/typography' as *;
+
+.nav-badge {
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--white);
+
+  &--warn {
+    background: var(--orange);
+    color: var(--white);
+  }
+}

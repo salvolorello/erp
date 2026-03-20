@@ -1,0 +1,48 @@
+/**
+ * ExoERP Topbar — Design System 2.3
+ */
+@use '../../../styles/typography' as *;
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: var(--topbar-h);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  border-bottom: var(--border-2);
+  display: flex;
+  align-items: center;
+  // justify-content: space-between;
+  padding: 0 24px;
+  z-index: 90;
+}
+
+.topbar__title {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+  align-items: center;
+}
+
+.topbar__subtitle {
+  @extend .text-caption;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Separator — 1×26px, --border-2 (Design System 2.3) */
+.topbar__separator {
+  width: 0 !important;
+  height: 26px !important;
+  border: none !important;
+  border-left: var(--border-2) !important;
+  flex-shrink: 0;
+}

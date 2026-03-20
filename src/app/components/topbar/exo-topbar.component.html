@@ -1,0 +1,17 @@
+<header class="topbar">
+  <div class="topbar__title">
+    <h1 class="text-h1">{{ title() }}</h1>
+    <span class="topbar__subtitle">/</span>
+    <span class="topbar__subtitle">{{ subtitle() }}</span>
+  </div>
+  <div class="topbar__actions">
+    <app-exo-topbar-icon-button icon="search" ariaLabel="Cerca" />
+    <app-exo-topbar-icon-button icon="notifications" [hasBadge]="notificationCount() > 0" [badgeValue]="notificationCount()" ariaLabel="Notifiche" />
+    <app-exo-topbar-icon-button icon="mail" [hasBadge]="mailCount() > 0" [badgeValue]="mailCount()" ariaLabel="Messaggi" />
+    <app-exo-topbar-icon-button icon="event" ariaLabel="Calendario" />
+    <mat-divider vertical class="topbar__separator"></mat-divider>
+    @if (user(); as u) {
+      <app-exo-user-chip [user]="u" [avatarInitials]="getAvatarInitials(u)" />
+    }
+  </div>
+</header>

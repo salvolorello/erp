@@ -1,0 +1,178 @@
+/**
+ * ExoERP Table — Design System 4
+ * Angular Material mat-table + token ExoERP
+ */
+@use '../../../styles/typography' as *;
+
+:host {
+  display: block;
+}
+
+.exo-table-scroll {
+  overflow-x: auto;
+}
+
+/* Override Material table per usare struttura nativa */
+.exo-table {
+  width: 100%;
+  background: transparent !important;
+  border-collapse: collapse;
+}
+
+/* Header — Inter 600 10.5px uppercase */
+.exo-table__header-row {
+  background: var(--surface) !important;
+  border-bottom: var(--border-2) !important;
+}
+
+.exo-table__header-cell {
+  @extend .text-xs;
+  font-size: 10.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  color: var(--muted) !important;
+  padding: 11px 18px !important;
+
+  &:hover {
+    color: var(--accent);
+  }
+
+  &--actions {
+    width: 1%;
+    white-space: nowrap;
+  }
+}
+
+/* Row — hover, selected */
+.exo-table-row {
+  cursor: pointer;
+  transition: background var(--t);
+
+  &:hover {
+    background: #F7F8FF !important;
+  }
+
+  &--selected {
+    background: linear-gradient(90deg, #EEF1FD, #F5F7FF) !important;
+    border-left: 3px solid var(--accent);
+
+    .exo-table__cell:first-child {
+      padding-left: 15px !important;
+    }
+  }
+
+  &--loading .exo-table__loading {
+    padding: 24px !important;
+    text-align: center !important;
+    color: var(--muted) !important;
+    @extend .text-body;
+  }
+}
+
+.exo-table-row:hover .exo-table-row__actions {
+  opacity: 1;
+}
+
+/* Cells — border-bottom su td (tr non supporta border in tabelle) */
+.exo-table__cell {
+  padding: 14px 18px !important;
+  border: none !important;
+  border-bottom: var(--border) !important;
+  vertical-align: middle !important;
+
+  &--actions {
+    width: 1%;
+    white-space: nowrap;
+  }
+}
+
+/* N° Fattura */
+.exo-table__cell--numero {
+  @extend.text-mono;
+  font-size: 12.5px !important;
+  font-weight: var(--fw-semibold);
+  color: var(--accent) !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap;
+}
+
+.exo-table__cliente {
+  @extend.text-body-lg;
+  font-weight: var(--fw-semibold);
+  color: var(--ink) !important;
+  display: block !important;
+}
+
+.exo-table__vat {
+  @extend.text-mono-sm;
+  font-size: 10.5px !important;
+  color: var(--muted) !important;
+  display: block !important;
+  margin-top: 2px !important;
+}
+
+.exo-table__cell--date {
+  @extend.text-body;
+  font-size: 13.5px !important;
+  color: var(--ink-3) !important;
+}
+
+.exo-table__cell--amount {
+  @extend.text-mono;
+  color: var(--ink) !important;
+}
+
+.exo-table__cell--iva {
+  @extend.text-mono;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+}
+
+.exo-table-row__actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--t);
+}
+
+/* Status badge — padding 4px 10px, border-radius 20px, ::before dot 5×5px, Inter 11px 700, letter-spacing 0.2px */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  @extend.text-xs-bold;
+  font-size: 11px !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  &--paid {
+    color: #087343;
+    background: var(--green-bg);
+    &::before { background: #087343; }
+  }
+  &--pending {
+    color: #A05200;
+    background: var(--orange-bg);
+    &::before { background: #A05200; }
+  }
+  &--overdue {
+    color: #A31929;
+    background: var(--red-bg);
+    &::before { background: #A31929; }
+  }
+  &--draft {
+    color: var(--slate);
+    background: var(--slate-bg);
+    &::before { background: var(--slate); }
+  }
+}

@@ -1,0 +1,20 @@
+.online-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--slate);
+
+  &--online {
+    background: var(--green);
+  }
+
+  &--away {
+    background: var(--orange);
+  }
+
+  &--offline {
+    background: var(--slate);
+  }
+}

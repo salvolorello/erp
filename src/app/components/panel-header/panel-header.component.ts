@@ -1,12 +1,9 @@
-import { Component, input, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { map } from 'rxjs';
+import { Component, input } from '@angular/core';
 
 /**
  * ExoERP Panel Header — header responsive per panel/tabelle
  * Titolo, sottotitolo, chip, slot per azioni (search, pulsanti)
- * BreakpointObserver per layout verticale su handset
+ * Layout: flex + flex-wrap + flex-basis (nessun BreakpointObserver)
  */
 @Component({
   selector: 'app-panel-header',
@@ -15,8 +12,6 @@ import { map } from 'rxjs';
   styleUrl: './panel-header.component.scss',
 })
 export class ExoPanelHeaderComponent {
-  private readonly breakpointObserver = inject(BreakpointObserver);
-
   /** Titolo principale */
   title = input.required<string>();
 
@@ -25,12 +20,4 @@ export class ExoPanelHeaderComponent {
 
   /** Testo chip badge (opzionale, es. "42 TOTALI") */
   chip = input<string>('');
-
-  /** Handset: layout verticale, azioni full-width */
-  protected readonly isHandset = toSignal(
-    this.breakpointObserver.observe(Breakpoints.Handset).pipe(
-      map((state) => state.matches)
-    ),
-    { initialValue: false }
-  );
 }

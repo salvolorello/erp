@@ -1,6 +1,7 @@
 /**
  * ExoERP Panel Header — Design System
- * Responsive: BreakpointObserver (Handset) per layout verticale
+ * Un solo flusso a sinistra: titolo | (chip + azioni in toolbar con wrap)
+ * Nessun flex-grow sulle righe → niente “buco” centrale
  * Spec: padding 16px 22px, gap 12px, chip JetBrains Mono
  */
 
@@ -8,40 +9,43 @@
 
 .panel-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 16px 22px;
-  flex-wrap: wrap;
-}
-
-.panel-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Handset: stacked verticalmente, gap 22px */
-.panel-header--handset {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 22px;
-}
-
-.panel-header--handset .panel-header__actions {
-  margin-left: 0;
-  flex-wrap: wrap;
-
-  ::ng-deep app-search-box {
-    flex: 1 1 100%;
-    min-width: 0;
-    max-width: none;
-  }
 }
 
 .panel-header__title-block {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* Chip + search/pulsanti: stesso contenitore, wrap interno */
+.panel-header__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.panel-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 0 1 auto;
+
+  ::ng-deep app-search-box {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: none;
+  }
 }
 
 .panel-header__title {
@@ -54,6 +58,7 @@
 }
 
 .panel-header__chip {
+  flex: 0 1 auto;
   @extend .text-mono;
   font-size: 10.5px;
   background: color-mix(in srgb, var(--accent) 10%, transparent);

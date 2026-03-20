@@ -5,6 +5,7 @@ import type { Fattura } from '../../../models/fattura/fattura.model';
 /**
  * ExoERP Detail Panel Header — Spec 5.1
  * Gradiente scuro + ellissi decorative, N° fattura, cliente, meta, totale
+ * Responsive: flex + flex-wrap + gap (no breakpoint JS)
  */
 @Component({
   selector: 'app-detail-panel-header',

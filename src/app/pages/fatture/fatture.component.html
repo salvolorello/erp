@@ -51,8 +51,8 @@
     </app-table>
   </div>
 
-  <!-- Panel Dettaglio Fattura -->
-  @if (selectedFattura(); as fattura) {
+  <!-- Panel Dettaglio Fattura — @for con track id forza destroy/recreate al cambio fattura (Spec 6.1 animazioni) -->
+  @for (fattura of selectedFatturaList(); track fattura.id) {
     <app-detail-panel
       [fattura]="fattura"
       [statusLabels]="statusLabels"

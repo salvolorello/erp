@@ -60,6 +60,12 @@ export class FattureComponent implements AfterViewChecked {
   protected readonly searchQuery = signal('');
   protected readonly selectedFattura = signal<Fattura | null>(null);
 
+  /** Array di 1 elemento per @for con track: ricrea detail-panel al cambio fattura (ri-anima) */
+  protected readonly selectedFatturaList = computed(() => {
+    const f = this.selectedFattura();
+    return f ? [f] : [];
+  });
+
   protected readonly filteredFatture = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
     const list = this.fatture();

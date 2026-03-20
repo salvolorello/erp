@@ -1,4 +1,5 @@
 /* ExoERP Design System + Angular Material */
+@use 'sass:meta';
 @use 'styles/design-tokens';
 @use 'styles/typography';
 @use '@angular/material' as mat;
@@ -36,3 +37,6 @@ body {
 *::after {
   box-sizing: border-box;
 }
+
+/* mat-table: zebra Material + gradiente riga selezionata (spec 4) */
+@include meta.load-css('styles/exo-table-material-overrides');

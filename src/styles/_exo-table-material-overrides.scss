@@ -1,0 +1,52 @@
+/**
+ * Override globali per mat-table (Material applica sfondo per cella → strisce verticali).
+ * Host app-table ha classe .exo-table-wrapper (vedi exo-table.component.ts).
+ * Gradiente riga selezionata: stesso linear-gradient su ogni td + background-attachment: fixed
+ * così il pattern è continuo su tutta la larghezza (spec 4).
+ */
+
+.exo-table-wrapper {
+  /* Righe lista: sfondo uniforme su tutte le celle (niente zebra a colonne da Material) */
+  .exo-table tbody tr.exo-table-row:not(.exo-table-row--detail):not(.exo-table-row--selected):not(:hover) > td {
+    background-color: var(--card) !important;
+    background-image: none !important;
+  }
+
+  .exo-table tbody tr.exo-table-row:not(.exo-table-row--detail):not(.exo-table-row--selected):hover > td {
+    background-color: #f7f8ff !important;
+    background-image: none !important;
+  }
+
+  /* Riga selezionata: gradiente continuo su tutta la riga */
+  .exo-table tbody tr.exo-table-row--selected {
+    background: transparent !important;
+
+    > td {
+      background-color: transparent !important;
+      background-image: linear-gradient(90deg, #eef1fd, #f5f7ff) !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+    }
+
+    > td:first-child {
+      padding-left: 15px !important;
+      box-shadow: inset 3px 0 0 0 var(--accent);
+    }
+  }
+
+  /* Intestazioni: una sola tinta */
+  .exo-table thead tr.exo-table__header-row > th {
+    background-color: var(--surface) !important;
+    background-image: none !important;
+  }
+
+  /* Tabella dettaglio fattura: celle uniformi, no zebra Material */
+  .exo-table--detail tbody tr.exo-table-row--detail > td {
+    background-color: var(--card) !important;
+    background-image: none !important;
+  }
+
+  .exo-table--detail tbody tr.exo-table-row--detail:hover > td {
+    background-color: transparent !important;
+  }
+}

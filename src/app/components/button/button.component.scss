@@ -13,6 +13,19 @@
   flex-shrink: 0;
 }
 
+/* Contenuto proiettato (es. mat-icon, testo): stili Material non ereditano dal host */
+:host ::ng-deep .exo-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+
+  mat-icon {
+    color: inherit;
+    vertical-align: middle;
+  }
+}
+
 /* === PRIMARY (CTA) === */
 /* Background: linear-gradient 135deg #4361EE → #3A0CA3 */
 /* Hover: brightness(1.05) + shadow-accent */

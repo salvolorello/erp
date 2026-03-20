@@ -6,12 +6,25 @@
           {{ col.label }}
         </th>
         <td mat-cell *matCellDef="let row" class="exo-table__cell" [class]="'exo-table__cell--' + col.type" [class.exo-table__cell--right]="col.align === 'right'" [class.exo-table__cell--center]="col.align === 'center'" (click)="col.type === 'actions' ? $event.stopPropagation() : null">
-          @if (col.type === 'actions') {
-            @if (actionsTemplate) {
-              <div class="exo-table-row__actions">
-                <ng-container *ngTemplateOutlet="actionsTemplate; context: { $implicit: row }" />
-              </div>
-            }
+          @if (col.type === 'actions' && rowActions().length > 0) {
+            <div class="exo-table-row__actions">
+              @for (ra of rowActions(); track ra.id) {
+                <span
+                  class="exo-table__action-wrap"
+                  [matTooltip]="ra.tooltip ?? ra.label"
+                  matTooltipPosition="above"
+                >
+                  <app-button
+                    variant="icon-act"
+                    type="button"
+                    [ariaLabel]="ra.label"
+                    (click)="onRowActionClick($event, row, ra)"
+                  >
+                    <mat-icon [fontIcon]="ra.icon" class="exo-table__action-icon" aria-hidden="true" />
+                  </app-button>
+                </span>
+              }
+            </div>
           } @else if (col.type === 'cliente') {
             <span class="exo-table__cliente">{{ getValue(row, col.valueKey) }}</span>
             @if (col.subKey) {

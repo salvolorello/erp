@@ -1,6 +1,6 @@
 /**
  * ExoERP Table Row — Design System 4
- * Padding 14px 18px, hover #F7F8FF, selected gradient + border-left accent
+ * Padding 14px 18px, hover #F7F8FF; selezione lista → globali _exo-table-material-overrides
  */
 
 @use '../../../../styles/typography' as *;
@@ -10,12 +10,12 @@
   border-bottom: var(--border);
   transition: background var(--t);
 
-  &:hover {
+  &:hover:not(.exo-table-row--selected) {
     background: #F7F8FF;
   }
 
+  /* Se usato fuori da app-table: fallback (lista usa override globali) */
   &.exo-table-row--selected {
-    background: linear-gradient(90deg, #EEF1FD, #F5F7FF) !important;
     border-left: 3px solid var(--accent);
 
     .exo-table__cell:first-child {

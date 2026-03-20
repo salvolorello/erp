@@ -57,18 +57,11 @@
   cursor: pointer;
   transition: background var(--t);
 
-  &:hover {
+  &:hover:not(.exo-table-row--selected):not(.exo-table-row--detail) {
     background: #F7F8FF !important;
   }
 
-  &--selected {
-    background: linear-gradient(90deg, #EEF1FD, #F5F7FF) !important;
-    border-left: 3px solid var(--accent);
-
-    .exo-table__cell:first-child {
-      padding-left: 15px !important;
-    }
-  }
+  /* Riga selezionata: gradiente + bordo — vedi styles/_exo-table-material-overrides.scss */
 
   &--loading .exo-table__loading {
     padding: 24px !important;
@@ -157,9 +150,24 @@
 
 .exo-table-row__actions {
   display: flex;
+  align-items: center;
   gap: 4px;
   opacity: 0;
   transition: opacity var(--t);
+}
+
+.exo-table__action-wrap {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+/* Material Icons dentro icon-act (font ligature) */
+.exo-table__action-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
+  color: inherit;
 }
 
 /* Status badge — padding 4px 10px, border-radius 20px, ::before dot 5×5px, Inter 11px 700, letter-spacing 0.2px */

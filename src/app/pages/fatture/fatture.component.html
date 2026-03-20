@@ -35,20 +35,9 @@
       [loading]="loading()"
       [selectedId]="selectedFattura()?.id ?? null"
       [statusLabels]="statusLabels"
+      [rowActions]="fattureRowActions"
       (rowClick)="selectFattura($any($event))"
-    >
-      <!-- <ng-template #actions let-row>
-        <app-button variant="icon-act" ariaLabel="Visualizza">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        </app-button>
-        <app-button variant="icon-act" ariaLabel="Stampa">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
-        </app-button>
-        <app-button variant="icon-act" ariaLabel="Menu">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg>
-        </app-button>
-      </ng-template> -->
-    </app-table>
+    />
   </div>
 
   <!-- Panel Dettaglio Fattura — @for con track id forza destroy/recreate al cambio fattura (Spec 6.1 animazioni) -->

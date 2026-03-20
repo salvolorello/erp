@@ -1,33 +1,26 @@
-@if (isIconVariant) {
-  <button
-    mat-icon-button
-    [type]="type()"
-    [disabled]="disabled()"
-    [attr.aria-label]="ariaLabel()"
-    [class.exo-btn]="true"
-    [class.exo-btn--icon-btn]="variant() === 'icon-btn'"
-    [class.exo-btn--icon-act]="variant() === 'icon-act'"
-    [class.exo-btn--notif]="hasNotif()"
-    [class.exo-btn--badge]="hasBadge()"
-  >
-    @if (hasNotif()) {
-      <span class="exo-btn__notif-dot" aria-hidden="true"></span>
-    }
-    @if (hasBadge()) {
-      <span class="exo-btn__badge" aria-hidden="true">{{ badgeValue() }}</span>
-    }
-    <ng-content />
-  </button>
-} @else {
-  <button
-    mat-button
-    [type]="type()"
-    [disabled]="disabled()"
-    [attr.aria-label]="ariaLabel()"
-    [class.exo-btn]="true"
-    [class.exo-btn--primary]="variant() === 'primary'"
-    [class.exo-btn--ghost]="variant() === 'ghost'"
-  >
-    <ng-content />
-  </button>
-}
+<!--
+  Un solo <button> + un solo <ng-content>: con @if/@else e due ng-content la proiezione
+  Angular non è affidabile (il contenuto può non comparire nel ramo attivo).
+  Icon: stesse classi su mat-button (dimensioni/ripple già in SCSS).
+-->
+<button
+  mat-button
+  [type]="type()"
+  [disabled]="disabled()"
+  [attr.aria-label]="ariaLabel()"
+  [class.exo-btn]="true"
+  [class.exo-btn--primary]="variant() === 'primary'"
+  [class.exo-btn--ghost]="variant() === 'ghost'"
+  [class.exo-btn--icon-btn]="variant() === 'icon-btn'"
+  [class.exo-btn--icon-act]="variant() === 'icon-act'"
+  [class.exo-btn--notif]="hasNotif()"
+  [class.exo-btn--badge]="hasBadge()"
+>
+  @if (hasNotif()) {
+    <span class="exo-btn__notif-dot" aria-hidden="true"></span>
+  }
+  @if (hasBadge()) {
+    <span class="exo-btn__badge" aria-hidden="true">{{ badgeValue() }}</span>
+  }
+  <ng-content />
+</button>

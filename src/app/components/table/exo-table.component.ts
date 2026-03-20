@@ -1,24 +1,19 @@
-import {
-  Component,
-  computed,
-  ContentChild,
-  input,
-  output,
-  TemplateRef,
-} from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, input, output } from '@angular/core';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import type { ExoTableColumn } from './table.model';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { ExoButtonComponent } from '../button';
+import type { ExoTableColumn, ExoTableRowAction } from './table.model';
 
 /**
  * ExoERP Table — Design System 4
  * Angular Material mat-table + token ExoERP
- * Usa dataSource, colonne dinamiche, slot per azioni
+ * Colonna azioni: input rowActions (ExoTableRowAction[])
  */
 @Component({
   selector: 'app-table',
   standalone: true,
-  imports: [MatTableModule, NgTemplateOutlet],
+  imports: [MatTableModule, MatIconModule, MatTooltipModule, ExoButtonComponent],
   host: {
     'class': 'exo-table-wrapper',
   },
@@ -44,8 +39,8 @@ export class ExoTableComponent<T = unknown> {
   /** Variante: list (default) | detail (righe dettaglio fattura) */
   variant = input<'list' | 'detail'>('list');
 
-  /** Template per colonna azioni: <ng-template #actions let-row> */
-  @ContentChild('actions') actionsTemplate?: TemplateRef<{ $implicit: T }>;
+  /** Azioni colonna `type: 'actions'` (icone Material via `icon`) */
+  rowActions = input<ExoTableRowAction<T>[]>([]);
 
   rowClick = output<T>();
 
@@ -88,5 +83,10 @@ export class ExoTableComponent<T = unknown> {
 
   protected onRowClick(row: T): void {
     this.rowClick.emit(row);
+  }
+
+  protected onRowActionClick(event: Event, row: T, action: ExoTableRowAction<T>): void {
+    event.stopPropagation();
+    action.action(row);
   }
 }

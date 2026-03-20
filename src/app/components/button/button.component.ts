@@ -36,8 +36,4 @@ export class ExoButtonComponent {
 
   /** Aria-label per accessibilità (icon buttons) */
   ariaLabel = input<string | null>(null);
-
-  protected get isIconVariant(): boolean {
-    return this.variant() === 'icon-btn' || this.variant() === 'icon-act';
-  }
 }

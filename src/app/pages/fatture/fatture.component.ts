@@ -12,7 +12,7 @@ import { catchError, map, of, startWith } from 'rxjs';
 import { ExoButtonComponent } from '../../components/button';
 import { SearchBoxComponent } from '../../components/search-box';
 import { KpiCardComponent } from '../../components/kpi-card';
-import { ExoTableComponent, type ExoTableColumn } from '../../components/table';
+import { ExoTableComponent, type ExoTableColumn, type ExoTableRowAction } from '../../components/table';
 import { ExoPanelHeaderComponent } from '../../components/panel-header';
 import { DetailPanelComponent } from '../../components/detail-panel';
 import { FattureApiService } from '../../services/api/fatture-api.service';
@@ -113,9 +113,42 @@ export class FattureComponent implements AfterViewChecked {
     draft: 'Bozza',
   };
 
+  /** Azioni riga elenco fatture (Material Icons: nomi ligatura font) */
+  protected readonly fattureRowActions: ExoTableRowAction<Fattura>[] = [
+    {
+      id: 'view',
+      label: 'Visualizza',
+      tooltip: 'Apri dettaglio fattura',
+      icon: 'visibility',
+      action: (f) => this.selectFattura(f),
+    },
+    {
+      id: 'print',
+      label: 'Stampa',
+      tooltip: 'Stampa fattura',
+      icon: 'print',
+      action: (f) => this.onPrintFattura(f),
+    },
+    {
+      id: 'more',
+      label: 'Altre azioni',
+      tooltip: 'Menu azioni',
+      icon: 'more_vert',
+      action: (f) => this.onMoreRowActions(f),
+    },
+  ];
+
   selectFattura(fattura: Fattura): void {
     this.selectedFattura.set(fattura);
     this.shouldScrollToDetail = true;
+  }
+
+  protected onPrintFattura(_fattura: Fattura): void {
+    // TODO: integrazione stampa / PDF
+  }
+
+  protected onMoreRowActions(_fattura: Fattura): void {
+    // TODO: menu contestuale
   }
 
   ngAfterViewChecked(): void {
